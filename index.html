@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Clínica BEZ Bem-Estar | Bem-estar, Estética e Zelo</title>
+  <meta name="description" content="Clínica especializada em estética avançada, bem-estar e terapias integradas no Rio de Janeiro. Agende sua consulta e cuide-se conosco!">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://seusite.com.br/">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Open+Sans&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #7B5E57;
+      --secondary: #C9B6A3;
+      --accent: #849974;
+      --background: #F6F5F3;
+      --white: #fff;
+      --text: #3C3A36;
+      --header-bg: #EFE6DD;
+      --btn-whatsapp: #25d366;
+      --btn-hover: #a9b9a7;
+      --error: #B00020;
+    }
+
+    body {
+      font-family: 'Open Sans', Arial, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+      background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1500&q=80');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      background-position: center center;
+      position: relative;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: rgba(246,245,243, 0.88); /* Overlay aconchegante */
+      pointer-events: none;
+    }
+
+    header {
+      background: var(--header-bg);
+      box-shadow: 0 2px 4px rgba(123,94,87,0.07);
+      padding: .5rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .header-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      margin: 0;
+      color: var(--primary);
+      letter-spacing: 1px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+      margin: 0;
+      padding: 0;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      font-size: 1rem;
+      transition: color 0.2s;
+      position: relative;
+    }
+    nav a:focus,
+    nav a:hover {
+      color: var(--primary);
+    }
+    .btn-whatsapp {
+      background: var(--btn-whatsapp);
+      color: var(--white);
+      padding: 0.5rem 1.2rem;
+      border-radius: 2rem;
+      font-weight: bold;
+      text-decoration: none;
+      margin-left: 1rem;
+      transition: background 0.2s;
+      border: none;
+      box-shadow: 0 2px 8px rgba(37,211,102,0.08);
+    }
+    .btn-whatsapp:hover,
+    .btn-whatsapp:focus {
+      background: #1ebc5a;
+      outline: 2px solid var(--primary);
+    }
+
+    .banner {
+      background: linear-gradient(120deg, var(--primary) 0%, var(--accent) 100%);
+      color: var(--white);
+      text-align: center;
+      padding: 4rem 2rem 3rem;
+      border-radius: 0 0 1.2rem 1.2rem;
+    }
+    .banner h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.3rem;
+      margin-bottom: 1rem;
+    }
+    .banner .btn {
+      background: var(--secondary);
+      color: var(--text);
+      border: none;
+      padding: 0.7rem 2rem;
+      border-radius: 2rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-top: 1.2rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .banner .btn:hover,
+    .banner .btn:focus {
+      background: var(--btn-hover);
+      color: var(--primary);
+      outline: 2px solid var(--primary);
+    }
+
+    section {
+      max-width: 950px;
+      margin: 2.5rem auto;
+      background: var(--white);
+      box-shadow: 0 2px 12px rgba(123,94,87,0.05);
+      border-radius: 1rem;
+      padding: 2.5rem 2rem;
+      transition: box-shadow 0.2s;
+    }
+    section:not(:first-child) {
+      margin-top: 2.5rem;
+    }
+    section h2 {
+      font-family: 'Playfair Display', serif;
+      color: var(--primary);
+      font-size: 1.7rem;
+      margin-bottom: 1rem;
+    }
+    section img {
+      width: 100%;
+      max-width: 400px;
+      border-radius: 0.7rem;
+      margin-top: 1.2rem;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 2px 8px rgba(123,94,87,0.08);
+    }
+
+    #servicos ul {
+      padding-left: 1.2rem;
+    }
+    #servicos li {
+      margin-bottom: 0.8rem;
+      font-size: 1.09rem;
+    }
+    #equipe img, #contato img {
+      max-width: 340px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+      max-width: 370px;
+      margin: 0 auto;
+      background: #f8f6f3;
+      border-radius: 0.9rem;
+      padding: 2rem 1.4rem;
+      box-shadow: 0 2px 8px rgba(123,94,87,0.06);
+    }
+    form label {
+      font-weight: 500;
+      color: var(--primary);
+      margin-bottom: 0.2rem;
+    }
+    form input,
+    form select {
+      padding: 0.6rem 0.8rem;
+      border: 1px solid #cfc7bc;
+      border-radius: 0.4rem;
+      font-size: 1rem;
+      background: var(--white);
+      color: var(--text);
+      font-family: inherit;
+      margin-bottom: 0.3rem;
+      transition: border 0.2s;
+    }
+    form input:focus,
+    form select:focus {
+      border: 1.5px solid var(--accent);
+      outline: none;
+    }
+    form button[type="submit"] {
+      background: var(--primary);
+      color: var(--white);
+      border: none;
+      border-radius: 2rem;
+      padding: 0.7rem 1.5rem;
+      font-weight: bold;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 0.4rem;
+    }
+    form button[type="submit"]:hover,
+    form button[type="submit"]:focus {
+      background: var(--accent);
+      color: var(--text);
+      outline: 2px solid var(--primary);
+    }
+
+    address {
+      font-style: normal;
+      color: var(--primary);
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+    address a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+    address a:hover,
+    address a:focus {
+      text-decoration: underline;
+    }
+
+    footer {
+      background: var(--header-bg);
+      color: var(--primary);
+      text-align: center;
+      padding: 1.2rem 0 0.6rem;
+      font-size: 1rem;
+      border-top: 1.5px solid #e2d7ca;
+      letter-spacing: 0.02em;
+      margin-top: 3rem;
+      border-radius: 1rem 1rem 0 0;
+    }
+
+    @media (max-width: 900px) {
+      .header-container,
+      section {
+        max-width: 99vw;
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+      nav ul {
+        gap: 1rem;
+      }
+    }
+    @media (max-width: 700px) {
+      .header-container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+      header h1 {
+        font-size: 1.3rem;
+      }
+      section {
+        padding: 1.2rem 0.6rem;
+      }
+      .banner {
+        padding: 2.2rem 0.7rem 1.5rem;
+      }
+      form {
+        padding: 1.2rem 0.4rem;
+      }
+    }
+    @media (max-width: 500px) {
+      nav ul {
+        flex-direction: column;
+        gap: 0.8rem;
+        padding: 0.7rem 0;
+      }
+      .banner h2 {
+        font-size: 1.2rem;
+      }
+      section h2 {
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <h1>Clínica BEZ Bem-Estar</h1>
+      <nav aria-label="Menu principal">
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#equipe">Equipe</a></li>
+          <li><a href="#agendamento">Agende</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+      <a class="btn-whatsapp" href="https://wa.me/5521970251051" target="_blank" rel="noopener" aria-label="Agende pelo WhatsApp">WhatsApp</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="inicio" class="banner" aria-label="Banner principal">
+      <h2>Bem-estar, Estética e Zelo</h2>
+      <p>Transformando sua autoestima com cuidado e carinho.</p>
+      <a href="#agendamento" class="btn">Agende sua consulta</a>
+    </section>
+
+    <section id="sobre" aria-label="Sobre a Clínica">
+      <h2>Sobre a Clínica</h2>
+      <p>Somos uma clínica especializada em estética avançada, bem-estar e terapias integradas. Unimos tecnologia e acolhimento para oferecer o melhor atendimento.</p>
+      <img src="https://images.unsplash.com/photo-1603872951228-69b5d82a9769" alt="Ambiente da clínica" loading="lazy"/>
+    </section>
+
+    <section id="servicos" aria-label="Serviços oferecidos">
+      <h2>Serviços</h2>
+      <ul>
+        <li><strong>Massoterapia</strong> – Relaxamento e alívio muscular.</li>
+        <li><strong>Terapia Capilar</strong> – Cuidados com couro cabeludo e fios.</li>
+        <li><strong>Podologia</strong> – Tratamentos específicos para os pés.</li>
+        <li><strong>Sauna</strong> – Eliminar toxinas e reduzir o estresse.</li>
+        <li><strong>Argiloterapia</strong> – Revitalização e desintoxicação da pele.</li>
+        <li><strong>Limpeza de Pele</strong> – Desobstrução de poros.</li>
+        <li><strong>Drenagem Linfática</strong> – Redução de inchaços e retenção.</li>
+      </ul>
+      <img src="https://images.unsplash.com/photo-1615631377065-254d55eb934d" alt="Serviços de estética e bem-estar" loading="lazy"/>
+    </section>
+
+    <section id="equipe" aria-label="Nossa Equipe">
+      <h2>Nossa Equipe</h2>
+      <p>Certificados profissionais em estética, fisioterapia dermatofuncional e terapias naturais, oferecendo cuidado individualizado e excelência nos resultados.</p>
+      <img src="https://images.unsplash.com/photo-1603391933372-6f7d8f5b0c08" alt="Profissionais da clínica" loading="lazy"/>
+    </section>
+
+    <section id="agendamento" aria-label="Agendamento">
+      <h2>Agende Seu Atendimento</h2>
+      <form id="form-agendamento" autocomplete="on">
+        <label for="nome">Nome</label>
+        <input type="text" id="nome" name="nome" placeholder="Seu nome" required />
+
+        <label for="telefone">Telefone</label>
+        <input type="tel" id="telefone" name="telefone" placeholder="Telefone com DDD"="\([0-9]{2}\)\s?[0-9]{4,5}-?[0-9]{4}"/>
+
+        <label for="servico">Serviço</label>
+        <select id="servico" name="servico" required>
+          <option value="">Escolha um serviço</option>
+          <option value="massoterapia">massoterapia</option>
+          <option value="terapia capilar">terapia capilar</option>
+          <option value="spa dos pés">spa dos pés</option>
+          <option value="sauna">sauna</option>
+          <option value="argiloterapia">argiloterapia</option>
+          <option value="limpeza de pele">limpeza de pele</option>
+          <option value="drenagem linfática">drenagem linfática</option>
+          <option value="banho aromático">banho aromático</option>
+        </select>
+
+        <label for="data">Data</label>
+        <input type="date" id="data" name="data" required />
+
+        <label for="hora">Hora</label>
+        <input type="time" id="hora" name="hora" required />
+
+        <button type="submit">Agendar pelo WhatsApp</button>
+      </form>
+    </section>
+
+    <section id="contato" aria-label="Contato e localização">
+  <h2>Contato & Localização</h2>
+  <address>
+    📍 Rua Conde Afonso Celso, 123 - Centro - Rio de Janeiro
+  </address>
+  <!-- Foto enviada pelo usuário -->
+  <img src="./837b8b59-909a-47c5-9d1a-d1178ba7fbf0.jpg" alt="Foto da clínica" loading="lazy" style="max-width:100%; border-radius:0.7rem; margin-top:1rem; display:block;"/>
+</section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Clínica BEZ Bem-Estar — Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    // Integração formulário com WhatsApp
+    document.getElementById('form-agendamento').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const nome = document.getElementById('nome').value.trim();
+      const telefone = document.getElementById('telefone').value.trim();
+      const servico = document.getElementById('servico').value;
+      const data = document.getElementById('data').value;
+      const hora = document.getElementById('hora').value;
+
+      if (!nome || !telefone || !servico || !data || !hora) {
+        alert('Por favor, preencha todos os campos.');
+        return;
+      }
+      // Formata a data para o padrão brasileiro
+      const dataFormatada = data.split('-').reverse().join('/');
+      const mensagem = `Olá, me chamo ${nome} e gostaria de agendar um atendimento.\n
+Serviço: ${servico}
+Telefone: ${telefone}
+Data: ${dataFormatada}
+Hora: ${hora}
+`;
+
+      const url = `https://wa.me/5521970251051?text=${encodeURIComponent(mensagem)}`;
+      window.open(url, '_blank');
+    });
+  </script>
+</body>
+</html>
